@@ -263,6 +263,13 @@ const servicios = [
       { titulo: 'Pisos', texto: 'Instalación, pulido y restauración de pisos para oficinas y áreas comerciales.' },
       { titulo: 'Instalaciones y adecuaciones', texto: 'Adecuaciones eléctricas, de iluminación y de aire acondicionado, y entrega de la obra limpia y lista para usarse.' }
     ]
+  },
+  {
+    id: 'traslados',
+    nombre: 'Traslados de maquinaria',
+    intro: 'Traslado seguro y legal de tractores de orugas grandes, excavadoras pesadas y equipo minero entre frentes de trabajo.',
+    puntos: [],
+    mensajeWhatsApp: 'Hola, me interesa cotizar un traslado de maquinaria.'
   }
 ];
 
@@ -403,7 +410,8 @@ function construirContenidoServicio(servicio, fotoSrc) {
   }
 
   html.push('<div class="modal-botones">');
-  html.push(`<a href="${linkWhatsApp(`Hola, me interesa cotizar el servicio de: ${escapeHtml(servicio.nombre)}`)}" class="btn btn-whatsapp" target="_blank" rel="noopener">Cotizar por WhatsApp</a>`);
+  const mensajeServicio = servicio.mensajeWhatsApp || `Hola, me interesa cotizar el servicio de: ${escapeHtml(servicio.nombre)}`;
+  html.push(`<a href="${linkWhatsApp(mensajeServicio)}" class="btn btn-whatsapp" target="_blank" rel="noopener">Cotizar por WhatsApp</a>`);
   html.push('</div>');
   html.push('</div>');
   return html.join('');
